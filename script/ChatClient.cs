@@ -1,4 +1,4 @@
-//using System;
+ï»¿//using System;
 //using System.Net.Http;
 //using System.Text;
 //using System.Threading.Tasks;
@@ -13,9 +13,7 @@
 
 //    public class ChatClient : MonoBehaviour
 //    {
-//        [Header("°ÙÁ¶ÅäÖÃ")]
-//        [SerializeField]public string apiKey = "sk-xxx";     // sk-xxx
-//        [SerializeField]public string appId = "your_app_id";      // ÄãµÄ°ÙÁ¶Ó¦ÓÃID
+//        [Header("ç™¾ç‚¼é…ç½®")]
 //        private string ApiUrl =>
 //            $"https://dashscope.aliyuncs.com/api/v1/apps/{appId}/completion";
 
@@ -35,41 +33,41 @@
 //                last = now;
 //            }
 
-//            // 1. ¹¹ÔìÇëÇóÌå
+//            // 1. æ„é€ è¯·æ±‚ä½“
 //            var requestData = new BailianRequest
 //            {
 //                input = new InputData { prompt = prompt },
 //                parameters = new EmptyObject(),
 //                debug = new EmptyObject()
 //            };
-//            Mark("¹¹ÔìÇëÇóÌå");
+//            Mark("æ„é€ è¯·æ±‚ä½“");
 
 //            string json = JsonUtility.ToJson(requestData);
-//            Mark( "×ªjson");
+//            Mark( "è½¬json");
 
-//            // 2. ·¢ËÍÇëÇó
+//            // 2. å‘é€è¯·æ±‚
 //            using var req = new UnityWebRequest(ApiUrl, "POST");
 //            req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
 //            req.downloadHandler = new DownloadHandlerBuffer();
 //            req.SetRequestHeader("Content-Type", "application/json");
 //            req.SetRequestHeader("Authorization", $"Bearer {apiKey}");
-//            Mark("¹¹½¨ÍøÂçÇëÇó");
+//            Mark("æ„å»ºç½‘ç»œè¯·æ±‚");
 
 //            yield return req.SendWebRequest();
-//            Mark("·¢ËÍÍøÂçÇëÇó(Network + AI)");
+//            Mark("å‘é€ç½‘ç»œè¯·æ±‚(Network + AI)");
 
-//            // 3. ´íÎó´¦Àí
+//            // 3. é”™è¯¯å¤„ç†
 //            if (req.result != UnityWebRequest.Result.Success)
 //            {
 //                onError?.Invoke(req.error);
 //                yield break;
 //            }
 
-//            // 4. ½âÎö·µ»Ø
+//            // 4. è§£æè¿”å›
 //            var response = JsonUtility.FromJson<BailianResponse>(
 //                req.downloadHandler.text
 //            );
-//            Mark("½âÎö·µ»Ø");
+//            Mark("è§£æè¿”å›");
 
 //            onReply?.Invoke(response.output.text);
 
@@ -78,7 +76,7 @@
 //        }
 
 //        // =========================
-//        // DTO ¶¨Òå£¨±ØĞëÔÚÍ¬Ò»ÎÄ¼ş£©
+//        // DTO å®šä¹‰ï¼ˆå¿…é¡»åœ¨åŒä¸€æ–‡ä»¶ï¼‰
 //        // =========================
 
 //        [System.Serializable]
@@ -109,7 +107,7 @@
 //            public string finish_reason;
 //        }
 
-//        // Unity µÄ JsonUtility ²»Ï²»¶ÄäÃû object
+//        // Unity çš„ JsonUtility ä¸å–œæ¬¢åŒ¿å object
 //        [System.Serializable]
 //        private class EmptyObject { }
 //    }
@@ -124,7 +122,7 @@ namespace emotionBottle
 {
     public class ChatClient : MonoBehaviour
     {
-        [Header("°ÙÁ¶ÅäÖÃ")]
+        [Header("ç™¾ç‚¼é…ç½®")]
         [SerializeField] public string apiKey;
         [SerializeField] public string appId;
 
@@ -139,7 +137,7 @@ namespace emotionBottle
         {
             var stopwatch = Stopwatch.StartNew();
 
-            // ===== ¹¹ÔìÇëÇó =====
+            // ===== æ„é€ è¯·æ±‚ =====
             var requestData = new BailianRequest
             {
                 input = new InputData { prompt = prompt },
@@ -155,7 +153,7 @@ namespace emotionBottle
             request.SetRequestHeader("Content-Type", "application/json");
             request.SetRequestHeader("Authorization", $"Bearer {apiKey}");
 
-            // ===== ·¢ËÍÇëÇó =====
+            // ===== å‘é€è¯·æ±‚ =====
             yield return request.SendWebRequest();
 
             if (request.result != UnityWebRequest.Result.Success)
@@ -164,7 +162,7 @@ namespace emotionBottle
                 yield break;
             }
 
-            // ===== ½âÎö·µ»Ø =====
+            // ===== è§£æè¿”å› =====
             var response = JsonUtility.FromJson<BailianResponse>(
                 request.downloadHandler.text
             );
